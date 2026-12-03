@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>CA Notes Test Session- Enrollment Manager</title>
+<style>
+  :root {
+    --bg: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+    --bg-solid: #f4f7fe;
+    --card: #ffffff;
+    --tx: #1e293b;
+    --mu: #64748b;
+    --bd: #e2e8f0;
+    --ac: #4f46e5;
+    --ac-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --teal-grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    --pink-grad: linear-gradient(135deg, #db2777 0%, #9333ea 100%);
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #a7f3d0;
+    --wn: #d97706;
+    --wn-bg: #fffbeb;
+    --wn-bd: #fde68a;
+    --er: #e11d48;
+    --er-bg: #fff1f2;
+    --er-bd: #fecdd3;
+    --hd: #eef2ff;
+    --hd-tx: #3730a3;
+    --row-hover: #f5f3ff;
+    --shadow-sm: 0 2px 8px rgba(79, 70, 229, 0.06);
+    --shadow-md: 0 8px 24px rgba(79, 70, 229, 0.12);
+    color-scheme: light !important;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    background: var(--bg-solid);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--tx);
+    font: 14px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .w {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 18px 20px 32px;
+  }
+
+  /* Vibrant Top Header Banner */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 18px 22px;
+    background: var(--ac-grad);
+    color: #ffffff;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .top .sub {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  .sub {
+    color: var(--mu);
+    font-size: 12px;
+  }
+
+  /* Buttons & Inputs */
+  button, select, input, textarea {
+    font: inherit;
+    color: var(--tx);
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 10px;
+    padding: 8px 12px;
+    transition: all 0.18s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--ac);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #c7d2fe;
+    background: #f8fafc;
+  }
+
+  /* Top Header Buttons */
+  .top button {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(6px);
+  }
+
+  .top button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #ffffff;
+  }
+
+  .top button.p {
+    background: #ffffff;
+    color: #4f46e5;
+    border-color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  }
+
+  .top button.p:hover:not(:disabled) {
+    background: #fefce8;
+    color: #4338ca;
+  }
+
+  button.p {
+    background: var(--ac-grad);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+  }
+
+  button.p:hover:not(:disabled) {
+    filter: brightness(1.06);
+    background: var(--ac-grad);
+  }
+
+  button.d {
+    color: var(--er);
+    border-color: var(--er-bd);
+    background: var(--er-bg);
+  }
+
+  button.d:hover:not(:disabled) {
+    background: #ffe4e6;
+    border-color: var(--er);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Colorful Summary Stat Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .c {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .c:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .c::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  /* 5 Distinct Bright Card Themes */
+  .c:nth-child(1) { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%); border-color: #bfdbfe; }
+  .c:nth-child(1)::before { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+  .c:nth-child(1) b { color: #1d4ed8; }
+
+  .c:nth-child(2) { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 55%); border-color: #ddd6fe; }
+  .c:nth-child(2)::before { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+  .c:nth-child(2) b { color: #6d28d9; }
+
+  .c:nth-child(3) { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%); border-color: #a7f3d0; }
+  .c:nth-child(3)::before { background: linear-gradient(90deg, #059669, #34d399); }
+  .c:nth-child(3) b { color: #047857; }
+
+  .c:nth-child(4) { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%); border-color: #fde68a; }
+  .c:nth-child(4)::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .c:nth-child(4) b { color: #b45309; }
+
+  .c:nth-child(5) { background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 55%); border-color: #fbcfe8; }
+  .c:nth-child(5)::before { background: linear-gradient(90deg, #db2777, #f472b6); }
+  .c:nth-child(5) b { color: #be185d; }
+
+  .c b {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .c span {
+    color: var(--mu);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* Filter Chips */
+  .subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .chip {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: all 0.16s ease;
+  }
+
+  .chip:hover {
+    border-color: #818cf8;
+    background: #eef2ff;
+    color: #4338ca;
+  }
+
+  /* Stage Chips Active: Indigo/Violet */
+  #stg .chip.on {
+    background: var(--ac-grad);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+
+  /* System Chips Active: Teal/Sky */
+  #sysb .chip.on {
+    background: var(--teal-grad);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+  }
+
+  /* Subject Chips Active: Magenta/Purple */
+  #subs .chip.on {
+    background: var(--pink-grad);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(219, 39, 119, 0.26);
+  }
+
+  /* Search & Filter Bar */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--bd);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .bar input[type=search] {
+    flex: 1;
+    min-width: 200px;
+    background: #f8fafc;
+  }
+
+  .bar select {
+    background: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* Data Table */
+  .tw {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid #c7d2fe;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1420px;
+  }
+
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #eef2ff;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hd-tx);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  tfoot th {
+    background: #f8fafc;
+    color: #1e293b;
+    border-top: 2px solid #c7d2fe;
+    border-bottom: none;
+  }
+
+  tr.r:nth-child(even) {
+    background: #fafbff;
+  }
+
+  tr.r:hover {
+    background: var(--row-hover);
+    cursor: pointer;
+  }
+
+  /* Status Tags */
+  .tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-block;
+    border: 1px solid currentColor;
+  }
+
+  .Paid {
+    color: var(--ok);
+    background: var(--ok-bg);
+    border-color: var(--ok-bd);
+  }
+
+  .Partial {
+    color: var(--wn);
+    background: var(--wn-bg);
+    border-color: var(--wn-bd);
+  }
+
+  .Unpaid {
+    color: var(--er);
+    background: var(--er-bg);
+    border-color: var(--er-bd);
+  }
+
+  /* Subject & System Badges */
+  .sc {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    padding: 2px 7px;
+    margin: 1px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .wf input {
+    margin: 0 3px;
+    width: 15px;
+    height: 15px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+  }
+
+  /* Modals */
+  dialog {
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--tx);
+    width: min(800px, 96vw);
+    padding: 20px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 45px rgba(30, 27, 75, 0.22);
+  }
+
+  dialog::backdrop {
+    background: rgba(30, 27, 75, 0.42);
+    backdrop-filter: blur(3px);
+  }
+
+  .g {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  label input, label select, label textarea {
+    width: 100%;
+    margin-top: 4px;
+    background: #f8fafc;
+  }
+
+  .sg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 6px 0 12px;
+  }
+
+  .sg label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: #334155;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .sg label:has(input:checked) {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #3730a3;
+  }
+
+  .sg input {
+    width: auto;
+    margin: 0;
+    accent-color: #4f46e5;
+  }
+
+  h3 {
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3730a3;
+  }
+
+  /* Receipts Grid */
+  .rc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .rc-item {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rc-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+  }
+
+  .rc-pdf {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .rc-meta {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .rc-meta input {
+    flex: 1;
+    padding: 5px 7px;
+    font-size: 12px;
+    background: #ffffff;
+  }
+
+  /* Admin Cards */
+  .ad-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ad-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ac-grad);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  .ft {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .em {
+    padding: 36px;
+    text-align: center;
+    color: var(--mu);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div>
+      <h1 id="ttl">CAF Enrollment Manager</h1>
+      <div class="sub" id="sess"></div>
+      <div class="sub" id="net">Connecting…</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
+      <button id="btn_adm_pill" onclick="openAuth()" title="Switch or verify active admin"></button>
+      <button class="p" id="btn_new" onclick="openF()">+ New admission</button>
+      <button onclick="exportCSV()">Export CSV</button>
+      <button onclick="backup()">Backup</button>
+      <button onclick="openA()">Activity</button>
+      <button id="btn_imp" onclick="$('#imp').click()">Import backup</button>
+      <button onclick="openS()">⚙ General settings</button>
+      <input type="file" id="imp" accept=".json" hidden onchange="restore(this)">
+    </div>
+  </div>
+
+  <div class="subs" id="stg"></div>
+  <div class="subs" id="sysb"></div>
+  <div class="cards" id="cards"></div>
+  <div class="subs" id="subs"></div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="🔍 Search name, email, CRN, contact, password, form#, TID..." oninput="render()">
+    <select id="fs" onchange="render()">
+      <option value="">All payments</option>
+      <option>Paid</option>
+      <option>Partial</option>
+      <option>Unpaid</option>
+    </select>
+    <select id="fw" onchange="render()">
+      <option value="">All workflow</option>
+      <option value="inc">Workflow incomplete</option>
+      <option value="done">Workflow complete</option>
+    </select>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>Form #</th>
+          <th>System</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>CRN</th>
+          <th>Contact</th>
+          <th>Password</th>
+          <th>Subjects</th>
+          <th>Fee</th>
+          <th>Received</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th title="WhatsApp group / Portal / Assign subject / Share credentials">Workflow</th>
+          <th>Receipts</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+      <tfoot id="tf"></tfoot>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:10px">Data syncs automatically across sessions (live cloud database when connected, plus offline local backup). Up to 4 authorized admins can edit records and manage settings; all other users are in view-only mode.</p>
+
+  <!-- Student Admission Modal -->
+  <dialog id="dlg"><div id="df"></div></dialog>
+
+  <!-- Activity Log Modal -->
+  <dialog id="da">
+    <h3 style="margin-top:0;font-size:16px">Recent activity (all admins)</h3>
+    <div id="al"></div>
+    <div class="ft"><button onclick="$('#da').close()">Close</button></div>
+  </dialog>
+
+  <!-- General Settings Modal -->
+  <dialog id="ds">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0;font-size:16px">⚙ General settings</h3>
+      <span class="sub" id="s_role_badge"></span>
+    </div>
+
+    <h3>Stage settings (<span id="s_st"></span>)</h3>
+    <div class="g">
+      <label>Session name<input id="s_sess"></label>
+      <label>Form # prefix<input id="s_pre"></label>
+      <label>Default institute<input id="s_ins"></label>
+      <label>Number of subjects<input id="s_n" type="number" min="1" max="12"></label>
+      <label>Fee: 1 subject<input id="s_f1" type="number"></label>
+      <label>Fee: 2 subjects<input id="s_f2" type="number"></label>
+      <label>Fee: 3 or more<input id="s_f3" type="number"></label>
+    </div>
+    <div class="ft" style="margin-top:10px">
+      <button class="p" id="btn_save_s" onclick="saveS()">Save stage settings</button>
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--bd);margin:16px 0">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <h3 style="margin:0">Authorized Admins (Max 4 Admins)</h3>
+      <span class="tag" id="ad_slots">0 / 4 Admin slots used</span>
+    </div>
+    <div class="sub" id="ad_note" style="margin-top:4px"></div>
+    <div id="ad_list" style="margin-top:8px"></div>
+
+    <div id="ad_form_box" style="margin-top:10px;border:1.5px solid #c7d2fe;border-radius:12px;padding:12px;background:#f8fafc">
+      <div style="font-size:12.5px;font-weight:700;color:#3730a3;margin-bottom:8px" id="ad_form_title">Add Admin (Slot available)</div>
+      <div class="g">
+        <label>Admin Name *<input id="ad_name" placeholder="e.g. Sir Ahmed"></label>
+        <label>Email / User ID *<input id="ad_email" placeholder="e.g. ahmed@canotes.pk"></label>
+        <label>Access PIN (4-8 digits) *<input id="ad_pin" type="password" maxlength="8" placeholder="e.g. 1234"></label>
+      </div>
+      <div id="ad_claude_search" style="margin-top:8px;display:none">
+        <input id="ad_q" placeholder="Or search colleague in workspace by name…" oninput="adSearch()" style="width:100%">
+        <div id="ad_res"></div>
+      </div>
+      <div class="ft" style="margin-top:10px">
+        <button id="ad_cancel_edit" style="display:none" onclick="resetAdForm()">Cancel edit</button>
+        <button class="p" id="ad_save_btn" onclick="saveAdminSlot()">+ Add Admin</button>
+      </div>
+    </div>
+
+    <div class="ft" style="justify-content:space-between;margin-top:16px">
+      <button onclick="copyLink()">Copy page link</button>
+      <button onclick="$('#ds').close()">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Admin Switcher / Verification Modal -->
+  <dialog id="dauth" style="width:min(440px,94vw)">
+    <h3 style="margin-top:0;font-size:16px">Admin Access &amp; Profile Switcher</h3>
+    <div class="sub" id="auth_desc">Select an authorized admin profile and enter its PIN to unlock editing, or continue in View-Only mode.</div>
+    <div id="auth_list" style="margin-top:10px"></div>
+    <div id="auth_pin_box" style="display:none;margin-top:10px;padding:12px;border:1.5px solid #c7d2fe;border-radius:10px;background:#f8fafc">
+      <div style="font-size:12px;font-weight:600;color:#3730a3;margin-bottom:6px" id="auth_target_lbl">Enter PIN</div>
+      <div style="display:flex;gap:8px">
+        <input id="auth_pin_in" type="password" maxlength="8" placeholder="Enter PIN" style="flex:1" onkeydown="if(event.key==='Enter')verifyAdminPin()">
+        <button class="p" onclick="verifyAdminPin()">Unlock</button>
+      </div>
+    </div>
+    <div class="ft">
+      <button class="d" id="btn_logout_adm" onclick="switchViewOnly()">Switch to View-Only</button>
+      <button onclick="$('#dauth').close()">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Custom Confirm / Alert Dialog (No native alert/confirm) -->
+  <dialog id="dmsg" style="width:min(400px,92vw)">
+    <h3 id="m_ttl" style="margin-top:0;font-size:15px">Notice</h3>
+    <div id="m_txt" style="font-size:13px;line-height:1.5"></div>
+    <div class="ft" id="m_btns"></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc, deleteDoc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  window.__FB = { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore, doc, setDoc, deleteDoc, addDoc, collection, onSnapshot };
+  if (window.__bootApp) window.__bootApp();
+</script>
+
+<script>
+  const $ = s => document.querySelector(s);
+  const WF = [["g", "WhatsApp group"], ["p", "Create portal"], ["a", "Assign subject"], ["c", "Share credentials"]];
+  const MAX_ADMINS = 4;
+  const LS_KEYS = {
+    D: "canotes_enroll_students_v2",
+    S: "canotes_enroll_settings_v2",
+    AD: "canotes_enroll_admins_v2",
+    ACT: "canotes_enroll_activity_v2",
+    CUR_ADM: "canotes_active_admin_id_v2"
+  };
+
+  const dflt = c => ({
+    sess: c + " Test Session Spring-27",
+    pre: "Test-" + c + "-Spring-27",
+    ins: "CA Notes",
+    n: 8,
+    f: { 1: 2500, 2: 4500, 3: 6000 }
+  });
+
+  const defaultAdmins = () => ([
+    { id: "adm_1", name: "Admin 1 (Primary)", email: "admin1@canotes.pk", pin: "1234", uid: "" }
+  ]);
+
+  let S = { st: { CAF: dflt("CAF"), CFAP: dflt("CFAP") } };
+  let D = [];
+  let ADMINS = [];
+  let ACT = [];
+  let ACTIVE_ADM_ID = null;
+
+  let ST = "CAF", SY = "", flt = 0, cur = null, tmpReceipts = [], feeTouched = false;
+  let DBc = null, FBdb = null, FBappId = "default-app-id", UID = null, RO = false, NM = {}, U = null, OWN = false, EDT = false, OR = 0, unA = null, adT = null, editingAdminId = null, pendingAuthAdminId = null;
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  function uiAlert(msg, title = "Notice") {
+    return new Promise(res => {
+      $("#m_ttl").textContent = title;
+      $("#m_txt").textContent = msg;
+      $("#m_btns").innerHTML = `<button class="p" id="m_ok">OK</button>`;
+      $("#m_ok").onclick = () => { $("#dmsg").close(); res(true); };
+      $("#dmsg").showModal();
+    });
+  }
+
+  function uiConfirm(msg, title = "Confirm action") {
+    return new Promise(res => {
+      $("#m_ttl").textContent = title;
+      $("#m_txt").textContent = msg;
+      $("#m_btns").innerHTML = `<button id="m_no">Cancel</button><button class="p" id="m_yes">Confirm</button>`;
+      $("#m_no").onclick = () => { $("#dmsg").close(); res(false); };
+      $("#m_yes").onclick = () => { $("#dmsg").close(); res(true); };
+      $("#dmsg").showModal();
+    });
+  }
+
+  const norm = s => {
+    s.stage = s.stage || "CAF";
+    s.sys = s.sys || "REG";
+    s.subjects = Array.isArray(s.subjects) ? s.subjects : [];
+    s.wf = s.wf || { g: 0, p: 0, a: 0, c: 0 };
+    if (!Array.isArray(s.receipts)) {
+      s.receipts = [];
+      if (s.receipt) {
+        const isP = s.rt === "pdf" || String(s.receipt).startsWith("data:application/pdf");
+        s.receipts.push({
+          id: "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          url: s.receipt,
+          type: isP ? "pdf" : "img",
+          label: "Receipt 1",
+          at: s.at || Date.now()
+        });
+      }
+    }
+    return s;
+  };
+
+  const isPdfItem = r => r && (r.type === "pdf" || String(r.url).startsWith("data:application/pdf"));
+  const d2b = u => {
+    const [h, b] = u.split(","), a = atob(b), n = new Uint8Array(a.length);
+    for (let i = 0; i < a.length; i++) n[i] = a.charCodeAt(i);
+    return new Blob([n], { type: (h.match(/:(.*?);/) || ["", "application/octet-stream"])[1] });
+  };
+
+  function getActiveAdmin() {
+    if (!ADMINS.length) return null;
+    if (ACTIVE_ADM_ID) {
+      const found = ADMINS.find(a => a.id === ACTIVE_ADM_ID);
+      if (found) return found;
+    }
+    if (UID) {
+      const byUid = ADMINS.find(a => a.uid && a.uid === UID);
+      if (byUid) return byUid;
+    }
+    return null;
+  }
+
+  function edOK() {
+    if (RO) return false;
+    if (OWN) return true;
+    if (!ADMINS.length) return true;
+    return !!getActiveAdmin();
+  }
+
+  function canW(silent = false) {
+    if (edOK()) return true;
+    if (!silent) uiAlert("View-only mode: Only the 4 authorized admins can make changes. Click the Admin button in the top bar to sign in with an Admin PIN.", "View-Only Access");
+    return false;
+  }
+
+  const who = (idOrName) => {
+    const act = getActiveAdmin();
+    if (act && (idOrName === act.id || idOrName === act.name)) return act.name + " (you)";
+    if (idOrName === UID) return "you";
+    const adm = ADMINS.find(a => a.id === idOrName || a.uid === idOrName);
+    if (adm) return adm.name;
+    return NM[idOrName] || idOrName || "Admin";
+  };
+
+  async function names(L) {
+    const ids = [...new Set(L.map(s => s.by).filter(Boolean))];
+    if (ids.length && U) {
+      try {
+        const p = await U.profiles(ids);
+        ids.forEach(i => { if (p[i] && p[i].name) NM[i] = p[i].name; });
+      } catch (e) {}
+    }
+  }
+
+  function loadLocal() {
+    try {
+      const rawD = localStorage.getItem(LS_KEYS.D);
+      if (rawD) D = JSON.parse(rawD).map(norm);
+      const rawS = localStorage.getItem(LS_KEYS.S);
+      if (rawS) {
+        const parsedS = JSON.parse(rawS);
+        if (parsedS && parsedS.st) S = parsedS;
+      }
+      const rawAd = localStorage.getItem(LS_KEYS.AD);
+      if (rawAd) {
+        const parsedAd = JSON.parse(rawAd);
+        if (Array.isArray(parsedAd)) ADMINS = parsedAd.slice(0, MAX_ADMINS);
+      }
+      if (!ADMINS.length) {
+        ADMINS = defaultAdmins();
+        localStorage.setItem(LS_KEYS.AD, JSON.stringify(ADMINS));
+      }
+      const rawAct = localStorage.getItem(LS_KEYS.ACT);
+      if (rawAct) ACT = JSON.parse(rawAct);
+      ACTIVE_ADM_ID = sessionStorage.getItem(LS_KEYS.CUR_ADM) || localStorage.getItem(LS_KEYS.CUR_ADM) || ADMINS[0]?.id || null;
+    } catch (e) {}
+  }
+
+  function saveLocalD() {
+    try { localStorage.setItem(LS_KEYS.D, JSON.stringify(D)); } catch (e) { toast("Storage full: consider exporting a backup"); }
+  }
+  function saveLocalS() {
+    try { localStorage.setItem(LS_KEYS.S, JSON.stringify(S)); } catch (e) {}
+  }
+  function saveLocalAdmins() {
+    try { localStorage.setItem(LS_KEYS.AD, JSON.stringify(ADMINS.slice(0, MAX_ADMINS))); } catch (e) {}
+  }
+  function logLocalAct(entry) {
+    ACT.unshift(entry);
+    if (ACT.length > 80) ACT.length = 80;
+    try { localStorage.setItem(LS_KEYS.ACT, JSON.stringify(ACT)); } catch (e) {}
+  }
+
+  function updateStatusBanner() {
+    const adm = getActiveAdmin();
+    const editable = edOK();
+    const pill = $("#btn_adm_pill");
+    if (adm) {
+      pill.innerHTML = `🛡️ <b>${esc(adm.name)}</b> (Admin)`;
+      pill.style.background = "rgba(16, 185, 129, 0.28)";
+      pill.style.borderColor = "#6ee7b7";
+      pill.style.color = "#ffffff";
+    } else if (OWN) {
+      pill.innerHTML = `👑 Owner (Admin)`;
+      pill.style.background = "rgba(16, 185, 129, 0.28)";
+      pill.style.borderColor = "#6ee7b7";
+      pill.style.color = "#ffffff";
+    } else {
+      pill.innerHTML = `👁 View Only · Admin Login`;
+      pill.style.background = "rgba(251, 191, 36, 0.28)";
+      pill.style.borderColor = "#fde68a";
+      pill.style.color = "#ffffff";
+    }
+
+    $("#btn_new").disabled = !editable;
+    $("#btn_imp").disabled = !editable;
+
+    const modeStr = DBc ? "🟢 Live shared database" : FBdb ? "🟢 Cloud synced" : "💾 Local browser storage (auto-saved)";
+    if (!editable) {
+      $("#net").textContent = `👁 View-only mode · Sign in as one of the ${ADMINS.length} authorized admins to edit.`;
+    } else {
+      $("#net").textContent = `${modeStr} · Active editor: ${adm ? adm.name : "Owner"} (${ADMINS.length}/${MAX_ADMINS} admins configured)`;
+    }
+  }
+
+  async function put(s, act) {
+    if (!canW()) return;
+    const adm = getActiveAdmin();
+    const actorId = adm ? adm.id : (UID || "owner");
+    const actorName = adm ? adm.name : "Owner";
+    s.rev = (s.rev || 0) + 1;
+    s.by = actorName;
+    s.byId = actorId;
+    s.at = Date.now();
+    s.receipt = s.receipts && s.receipts.length ? s.receipts[0].url : "";
+    s.rt = s.receipts && s.receipts.length ? s.receipts[0].type : "";
+
+    const i = D.findIndex(x => x.id == s.id);
+    i < 0 ? D.push(s) : D[i] = s;
+    saveLocalD();
+    render();
+
+    const actEntry = act ? { t: Date.now(), u: actorName, a: act, f: s.form, n: s.name } : null;
+    if (actEntry) logLocalAct(actEntry);
+
+    if (DBc) {
+      try {
+        await DBc.collection("students").doc(s.id).set(s);
+        if (actEntry) DBc.collection("activity").add(actEntry).catch(() => {});
+      } catch (e) {
+        toast("Saved locally (cloud sync warning)");
+      }
+    } else if (FBdb && UID) {
+      try {
+        const { doc, setDoc, addDoc, collection } = window.__FB;
+        await setDoc(doc(FBdb, "artifacts", FBappId, "public", "data", "students", s.id), s);
+        if (actEntry) addDoc(collection(FBdb, "artifacts", FBappId, "public", "data", "activity"), actEntry).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async function persistSettings() {
+    saveLocalS();
+    const adm = getActiveAdmin();
+    const actorName = adm ? adm.name : (UID || "Owner");
+    const actEntry = { t: Date.now(), u: actorName, a: "updated stage settings (" + ST + ")", f: "", n: "" };
+    logLocalAct(actEntry);
+
+    if (DBc) {
+      DBc.doc("config/main").set({ st: S.st }).catch(() => {});
+      DBc.collection("activity").add(actEntry).catch(() => {});
+    } else if (FBdb && UID) {
+      const { doc, setDoc, addDoc, collection } = window.__FB;
+      setDoc(doc(FBdb, "artifacts", FBappId, "public", "data", "config", "main"), { st: S.st }).catch(() => {});
+      addDoc(collection(FBdb, "artifacts", FBappId, "public", "data", "activity"), actEntry).catch(() => {});
+    }
+  }
+
+  async function persistAdmins(actionDesc) {
+    ADMINS = ADMINS.slice(0, MAX_ADMINS);
+    saveLocalAdmins();
+    const adm = getActiveAdmin();
+    const actorName = adm ? adm.name : (UID || "Owner");
+    const actEntry = { t: Date.now(), u: actorName, a: actionDesc || "updated the 4-admin list", f: "", n: "" };
+    logLocalAct(actEntry);
+
+    const uidList = ADMINS.map(a => a.uid).filter(Boolean);
+    if (DBc) {
+      try {
+        await DBc.doc("config/admins").set({ list: ADMINS, ids: uidList });
+        DBc.collection("activity").add(actEntry).catch(() => {});
+      } catch (e) {}
+    } else if (FBdb && UID) {
+      try {
+        const { doc, setDoc, addDoc, collection } = window.__FB;
+        await setDoc(doc(FBdb, "artifacts", FBappId, "public", "data", "config", "admins"), { list: ADMINS, ids: uidList });
+        addDoc(collection(FBdb, "artifacts", FBappId, "public", "data", "activity"), actEntry).catch(() => {});
+      } catch (e) {}
+    }
+    updateStatusBanner();
+    if ($("#ds").open) adRender();
+    render();
+  }
+
+  async function init() {
+    loadLocal();
+    updateStatusBanner();
+    render();
+
+    try {
+      if (typeof claude !== "undefined") {
+        U = await claude.use("user");
+        DBc = await claude.use("db");
+      }
+    } catch (e) {}
+
+    if (DBc) {
+      try {
+        UID = await U.id();
+        RO = (await U.can("data.write")) === false;
+        OWN = await U.isOwner();
+        EDT = await U.canEdit();
+        $("#ad_claude_search").style.display = "block";
+
+        DBc.doc("config/admins").onSnapshot(s => {
+          if (s.exists) {
+            const d = s.data();
+            if (Array.isArray(d.list) && d.list.length) {
+              ADMINS = d.list.slice(0, MAX_ADMINS);
+              saveLocalAdmins();
+            }
+          }
+          updateStatusBanner();
+          if ($("#ds").open) adRender();
+          render();
+        }, () => {});
+
+        DBc.doc("config/main").onSnapshot(s => {
+          if (s.exists && s.data().st) {
+            S = { st: s.data().st };
+            saveLocalS();
+            render();
+          }
+        }, () => {});
+
+        DBc.collection("students").onSnapshot(q => {
+          D = q.docs.map(x => norm(x.data()));
+          saveLocalD();
+          render();
+          names(D).then(render);
+        }, () => {});
+        updateStatusBanner();
+        return;
+      } catch (e) {
+        DBc = null;
+      }
+    }
+
+    if (typeof __firebase_config !== "undefined" && window.__FB) {
+      try {
+        const { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore, doc, collection, onSnapshot } = window.__FB;
+        FBappId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+        const app = initializeApp(JSON.parse(__firebase_config));
+        const auth = getAuth(app);
+        FBdb = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        UID = auth.currentUser?.uid || "anon";
+
+        onSnapshot(doc(FBdb, "artifacts", FBappId, "public", "data", "config", "admins"), s => {
+          if (s.exists() && Array.isArray(s.data().list) && s.data().list.length) {
+            ADMINS = s.data().list.slice(0, MAX_ADMINS);
+            saveLocalAdmins();
+            updateStatusBanner();
+            if ($("#ds").open) adRender();
+            render();
+          }
+        }, () => {});
+
+        onSnapshot(doc(FBdb, "artifacts", FBappId, "public", "data", "config", "main"), s => {
+          if (s.exists() && s.data().st) {
+            S = { st: s.data().st };
+            saveLocalS();
+            render();
+          }
+        }, () => {});
+
+        onSnapshot(collection(FBdb, "artifacts", FBappId, "public", "data", "students"), q => {
+          D = q.docs.map(x => norm(x.data()));
+          saveLocalD();
+          render();
+        }, () => {});
+        updateStatusBanner();
+      } catch (e) {
+        FBdb = null;
+        updateStatusBanner();
+      }
+    }
+  }
+
+  function adRender() {
+    const editable = edOK();
+    const count = ADMINS.length;
+    $("#ad_slots").textContent = `${count} / ${MAX_ADMINS} Admin slots used`;
+    $("#ad_slots").className = `tag ${count >= MAX_ADMINS ? "Partial" : "Paid"}`;
+    $("#ad_note").textContent = `Up to ${MAX_ADMINS} admins can view and make changes to this software. Anyone else is restricted to view-only mode.`;
+
+    const activeAdm = getActiveAdmin();
+    $("#ad_list").innerHTML = ADMINS.map((a, idx) => {
+      const isCur = activeAdm && activeAdm.id === a.id;
+      return `<div class="ad-card">
+        <div>
+          <div style="font-weight:700;display:flex;align-items:center;gap:6px;color:#1e293b">
+            <span>Admin ${idx + 1}: ${esc(a.name)}</span>
+            ${isCur ? `<span class="ad-badge">Active</span>` : ""}
+          </div>
+          <div class="sub">${esc(a.email || "No email")}${a.uid ? ` · Workspace ID linked` : ""} · PIN: ••••</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          ${!isCur ? `<button onclick="openAuth('${esc(a.id)}')">Switch</button>` : ""}
+          ${editable ? `<button onclick="editAdminSlot('${esc(a.id)}')">Edit</button>` : ""}
+          ${editable && ADMINS.length > 1 ? `<button class="d" onclick="delAdminSlot('${esc(a.id)}')">Remove</button>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    const formBox = $("#ad_form_box");
+    if (!editable) {
+      formBox.style.display = "none";
+    } else if (count >= MAX_ADMINS && !editingAdminId) {
+      formBox.style.display = "block";
+      $("#ad_form_title").textContent = "All 4 Admin slots are full. Edit or remove an existing admin to add another.";
+      $("#ad_name").disabled = true;
+      $("#ad_email").disabled = true;
+      $("#ad_pin").disabled = true;
+      $("#ad_save_btn").disabled = true;
+    } else {
+      formBox.style.display = "block";
+      $("#ad_form_title").textContent = editingAdminId ? "Edit Admin Profile" : `Add New Admin (Slot ${count + 1} of ${MAX_ADMINS})`;
+      $("#ad_name").disabled = false;
+      $("#ad_email").disabled = false;
+      $("#ad_pin").disabled = false;
+      $("#ad_save_btn").disabled = false;
+    }
+  }
+
+  function resetAdForm() {
+    editingAdminId = null;
+    $("#ad_name").value = "";
+    $("#ad_email").value = "";
+    $("#ad_pin").value = "";
+    $("#ad_save_btn").textContent = "+ Add Admin";
+    $("#ad_cancel_edit").style.display = "none";
+    adRender();
+  }
+
+  function editAdminSlot(id) {
+    if (!canW()) return;
+    const a = ADMINS.find(x => x.id === id);
+    if (!a) return;
+    editingAdminId = id;
+    $("#ad_name").value = a.name || "";
+    $("#ad_email").value = a.email || "";
+    $("#ad_pin").value = a.pin || "";
+    $("#ad_save_btn").textContent = "Save Admin";
+    $("#ad_cancel_edit").style.display = "inline-block";
+    adRender();
+  }
+
+  async function saveAdminSlot() {
+    if (!canW()) return;
+    const name = $("#ad_name").value.trim();
+    const email = $("#ad_email").value.trim();
+    const pin = $("#ad_pin").value.trim();
+
+    if (!name) { await uiAlert("Please enter the admin's name."); return; }
+    if (!pin || pin.length < 4) { await uiAlert("Please set a 4 to 8 character PIN for this admin."); return; }
+
+    if (editingAdminId) {
+      const idx = ADMINS.findIndex(x => x.id === editingAdminId);
+      if (idx >= 0) {
+        ADMINS[idx] = { ...ADMINS[idx], name, email, pin };
+        resetAdForm();
+        await persistAdmins(`updated admin profile (${name})`);
+        toast("Admin updated");
+      }
+    } else {
+      if (ADMINS.length >= MAX_ADMINS) {
+        await uiAlert(`Maximum limit of ${MAX_ADMINS} admins reached. Remove an existing admin first.`);
+        return;
+      }
+      const newAdm = {
+        id: "adm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        name,
+        email,
+        pin,
+        uid: ""
+      };
+      ADMINS.push(newAdm);
+      resetAdForm();
+      await persistAdmins(`added new admin (${name})`);
+      toast(`Added ${name} (${ADMINS.length}/${MAX_ADMINS})`);
+    }
+  }
+
+  async function delAdminSlot(id) {
+    if (!canW()) return;
+    if (ADMINS.length <= 1) {
+      await uiAlert("At least 1 admin must remain configured.");
+      return;
+    }
+    const target = ADMINS.find(x => x.id === id);
+    if (!target) return;
+    if (!(await uiConfirm(`Remove "${target.name}" from the authorized admins list?`))) return;
+    ADMINS = ADMINS.filter(x => x.id !== id);
+    if (ACTIVE_ADM_ID === id) {
+      ACTIVE_ADM_ID = ADMINS[0]?.id || null;
+      localStorage.setItem(LS_KEYS.CUR_ADM, ACTIVE_ADM_ID || "");
+    }
+    resetAdForm();
+    await persistAdmins(`removed admin (${target.name})`);
+    toast("Admin removed");
+  }
+
+  function adSearch() {
+    clearTimeout(adT);
+    adT = setTimeout(async () => {
+      const q = $("#ad_q").value.trim(), box = $("#ad_res");
+      box.innerHTML = "";
+      if (!q || !U) return;
+      try {
+        const r = (await U.search(q)).filter(p => !ADMINS.some(a => a.uid === p.id)).slice(0, 6);
+        r.forEach(p => {
+          const b = document.createElement("button");
+          b.textContent = "+ " + p.name;
+          b.style.margin = "4px 4px 0 0";
+          b.onclick = async () => {
+            if (ADMINS.length >= MAX_ADMINS) { await uiAlert("All 4 admin slots are full."); return; }
+            ADMINS.push({ id: "adm_" + Date.now(), name: p.name, email: p.email || "Workspace user", pin: "1234", uid: p.id });
+            $("#ad_q").value = "";
+            box.innerHTML = "";
+            await persistAdmins(`added workspace admin (${p.name})`);
+          };
+          box.appendChild(b);
+        });
+        if (!r.length) box.textContent = "No matches";
+      } catch (e) { box.textContent = "Search unavailable"; }
+    }, 250);
+  }
+
+  function openAuth(preselectId) {
+    pendingAuthAdminId = preselectId || null;
+    const activeAdm = getActiveAdmin();
+    $("#auth_list").innerHTML = ADMINS.map((a, idx) => {
+      const isCur = activeAdm && activeAdm.id === a.id;
+      return `<div class="ad-card" style="cursor:pointer;border-color:${pendingAuthAdminId === a.id ? "#4f46e5" : "#e2e8f0"}" onclick="selectAuthAdmin('${esc(a.id)}')">
+        <div>
+          <b style="color:#1e293b">Admin ${idx + 1}: ${esc(a.name)}</b> ${isCur ? `<span class="ad-badge">Current</span>` : ""}
+          <div class="sub">${esc(a.email || "")}</div>
+        </div>
+        <button type="button">${isCur ? "Active" : "Select"}</button>
+      </div>`;
+    }).join("");
+
+    if (pendingAuthAdminId) {
+      selectAuthAdmin(pendingAuthAdminId);
+    } else {
+      $("#auth_pin_box").style.display = "none";
+    }
+    $("#dauth").showModal();
+  }
+
+  function selectAuthAdmin(id) {
+    const adm = ADMINS.find(a => a.id === id);
+    if (!adm) return;
+    pendingAuthAdminId = id;
+    $("#auth_pin_box").style.display = "block";
+    $("#auth_target_lbl").textContent = `Enter PIN for ${adm.name} (Default primary PIN is 1234 unless changed):`;
+    $("#auth_pin_in").value = "";
+    setTimeout(() => $("#auth_pin_in").focus(), 50);
+  }
+
+  async function verifyAdminPin() {
+    const adm = ADMINS.find(a => a.id === pendingAuthAdminId);
+    if (!adm) return;
+    const entered = $("#auth_pin_in").value.trim();
+    if (entered === adm.pin) {
+      ACTIVE_ADM_ID = adm.id;
+      localStorage.setItem(LS_KEYS.CUR_ADM, adm.id);
+      sessionStorage.setItem(LS_KEYS.CUR_ADM, adm.id);
+      $("#dauth").close();
+      updateStatusBanner();
+      render();
+      toast(`Signed in as ${adm.name}`);
+    } else {
+      await uiAlert("Incorrect PIN. Please try again or contact an authorized admin.", "Authentication Failed");
+    }
+  }
+
+  function switchViewOnly() {
+    ACTIVE_ADM_ID = "__VIEW_ONLY__";
+    localStorage.setItem(LS_KEYS.CUR_ADM, "__VIEW_ONLY__");
+    sessionStorage.setItem(LS_KEYS.CUR_ADM, "__VIEW_ONLY__");
+    $("#dauth").close();
+    updateStatusBanner();
+    render();
+    toast("Switched to View-Only mode");
+  }
+
+  function copyLink() {
+    const u = window.location.href;
+    const ta = document.createElement("textarea");
+    ta.value = u;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("Page link copied"); } catch (e) { uiAlert("Copy this link: " + u); }
+    document.body.removeChild(ta);
+  }
+
+  function openA() {
+    $("#da").showModal();
+    const renderAct = (L) => {
+      $("#al").innerHTML = L.length ? L.map(x => `<div class="sub" style="padding:8px 0;border-bottom:1px solid var(--bd)"><b>${esc(who(x.u))}</b> ${esc(x.a)} ${x.f || x.n ? `· <b>${esc(x.f || "")}</b> ${esc(x.n || "")}` : ""}<span style="float:right">${new Date(x.t).toLocaleString()}</span></div>`).join("") : "No activity recorded yet.";
+    };
+    if (DBc) {
+      unA && unA();
+      unA = DBc.collection("activity").orderBy("t", "desc").limit(60).onSnapshot(async q => {
+        const L = q.docs.map(x => x.data());
+        await names(L.map(x => ({ by: x.u })));
+        renderAct(L);
+      }, () => renderAct(ACT));
+    } else {
+      renderAct(ACT);
+    }
+  }
+
+  const sg = () => S.st[ST];
+  const NN = () => sg().n;
+  const DS = () => D.filter(s => s.stage == ST);
+  const SYS = { AI: "AI Testing System", REG: "Regular Testing System", NP: "Nearpeer Testing System" };
+  const DV = () => DS().filter(s => !SY || s.sys == SY);
+  const fee = n => n < 1 ? 0 : sg().f[Math.min(n, 3)] || 0;
+  const rs = n => "Rs " + (+n || 0).toLocaleString();
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const bal = s => (+s.fee || 0) - (+s.received || 0);
+  const status = s => (+s.fee > 0 && bal(s) <= 0) ? "Paid" : (+s.received > 0 ? "Partial" : "Unpaid");
+  const wfDone = s => WF.every(w => s.wf[w[0]]);
+
+  function pwd(name, crn) {
+    const p = name.trim().split(/\s+/);
+    return (String(crn).slice(0, 3)) + "@" + ((p[0] || "")[0] || "").toUpperCase() + ((p[1] || "")[0] || "").toLowerCase();
+  }
+  function nextForm() {
+    const m = DS().reduce((a, s) => Math.max(a, +(s.form.split("-").pop()) || 0), 0);
+    return sg().pre + "-" + String(m + 1).padStart(4, "0");
+  }
+
+  function receiptBadge(s) {
+    const list = Array.isArray(s.receipts) ? s.receipts : [];
+    if (!list.length) return "—";
+    const pdfs = list.filter(isPdfItem).length;
+    const imgs = list.length - pdfs;
+    const icons = [imgs ? `🖼️${imgs}` : "", pdfs ? `📄${pdfs}` : ""].filter(Boolean).join(" ");
+    return `<span class="sc" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0" title="${list.length} receipt(s) attached">${list.length} ${list.length === 1 ? "Receipt" : "Receipts"} (${icons})</span>`;
+  }
+
+  function render() {
+    const editable = edOK();
+    const D0 = DV(), DA = DS();
+    $("#sysb").innerHTML = [["", "All systems"], ["AI", SYS.AI], ["REG", SYS.REG], ["NP", SYS.NP]].map(x => `<span class="chip ${SY == x[0] ? "on" : ""}" onclick="SY='${x[0]}';flt=0;render()">${x[1]} (${DA.filter(s => !x[0] || s.sys == x[0]).length})</span>`).join("");
+    $("#ttl").textContent = sg().ins + " · " + ST + (SY ? " · " + SYS[SY] : "") + " Enrollments";
+    $("#sess").textContent = sg().sess;
+    $("#stg").innerHTML = Object.keys(S.st).map(k => `<span class="chip ${k == ST ? "on" : ""}" style="font-weight:700;padding:6px 18px" onclick="ST='${k}';flt=0;render()">${k} stage (${D.filter(s => s.stage == k).length})</span>`).join("");
+
+    const t = D0.reduce((a, s) => (a.f += +s.fee || 0, a.r += +s.received || 0, a.w += wfDone(s) ? 1 : 0, a), { f: 0, r: 0, w: 0 });
+    $("#cards").innerHTML = [
+      ["Total enrollments", D0.length],
+      ["Total fee", rs(t.f)],
+      ["Received", rs(t.r)],
+      ["Pending", rs(t.f - t.r)],
+      ["Workflow complete", t.w + " / " + D0.length]
+    ].map(x => `<div class="c"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+
+    const cnt = i => D0.filter(s => s.subjects.includes(i)).length;
+    $("#subs").innerHTML = `<span class="chip ${flt ? "" : "on"}" onclick="flt=0;render()">All Subjects</span>` + Array.from({ length: NN() }, (_, i) => `<span class="chip ${flt == i + 1 ? "on" : ""}" onclick="flt=${i + 1};render()">${ST}-0${i + 1}: ${cnt(i + 1)}</span>`).join("");
+
+    const q = $("#q").value.toLowerCase(), fs = $("#fs").value, fw = $("#fw").value;
+    const L = D0.filter(s => (!flt || s.subjects.includes(flt)) && (!fs || status(s) == fs) && (!fw || (fw == "done") == wfDone(s)) && (!q || [s.form, s.name, s.email, s.crn, s.contact, s.pwd, s.tid].join(" ").toLowerCase().includes(q)));
+
+    const sysBadge = (sys) => {
+      if (sys === "AI") return `<span class="sc" style="background:#f3e8ff;color:#7e22ce;border-color:#e9d5ff">AI</span>`;
+      if (sys === "NP") return `<span class="sc" style="background:#ccfbf1;color:#0f766e;border-color:#99f6e4">Nearpeer</span>`;
+      return `<span class="sc" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">Regular</span>`;
+    };
+
+    $("#tb").innerHTML = L.length ? L.map(s => `<tr class="r" onclick="openF('${s.id}')">
+      <td style="font-weight:700;color:#4338ca">${esc(s.form)}</td>
+      <td>${sysBadge(s.sys)}</td>
+      <td style="font-weight:600">${esc(s.name)}</td>
+      <td>${esc(s.email)}</td>
+      <td>${esc(s.crn)}</td>
+      <td>${esc(s.contact)}</td>
+      <td style="font-family:monospace;font-size:12.5px;color:#475569">${esc(s.pwd)}</td>
+      <td>${s.subjects.map(i => `<span class="sc">${s.stage}-0${i}</span>`).join("")}</td>
+      <td style="font-weight:600">${rs(s.fee)}</td>
+      <td style="color:#059669;font-weight:600">${rs(s.received)}</td>
+      <td style="color:${bal(s) > 0 ? '#d97706' : '#64748b'};font-weight:600">${rs(bal(s))}</td>
+      <td><span class="tag ${status(s)}">${status(s)}</span></td>
+      <td>${esc(s.date)}</td>
+      <td class="wf" onclick="event.stopPropagation()">${WF.map(w => `<input type="checkbox" title="${w[1]}" ${s.wf[w[0]] ? "checked" : ""} ${!editable ? "disabled" : ""} onchange="tg('${s.id}','${w[0]}',this.checked)">`).join("")}</td>
+      <td>${receiptBadge(s)}</td>
+    </tr>`).join("") : `<tr><td colspan="15" class="em">No students yet. Click “+ New admission” to add one.</td></tr>`;
+
+    const f = L.reduce((a, s) => (a.f += +s.fee || 0, a.r += +s.received || 0, a), { f: 0, r: 0 });
+    $("#tf").innerHTML = `<tr><th colspan="7">Total (${L.length} shown)</th><th></th><th>${rs(f.f)}</th><th style="color:#059669">${rs(f.r)}</th><th style="color:#d97706">${rs(f.f - f.r)}</th><th colspan="4"></th></tr>`;
+  }
+
+  function tg(id, k, v) {
+    const s = D.find(s => s.id == id);
+    if (!canW()) { render(); return; }
+    put({ ...s, wf: { ...s.wf, [k]: v } }, "workflow " + k + (v ? " ✓" : " ✗"));
+  }
+
+  function openF(id) {
+    const editable = edOK();
+    if (!id && !canW()) return;
+
+    const base = id ? D.find(s => s.id == id) : {
+      id: "", stage: ST, sys: SY || "REG", form: nextForm(), name: "", email: "", crn: "", contact: "", pwd: "",
+      subjects: [], institute: sg().ins, fee: 0, received: 0, method: "IBFT", particulars: "", date: "",
+      recon: false, wa: false, tid: "", remarks: "", wf: { g: 0, p: 0, a: 0, c: 0 }, receipts: []
+    };
+    cur = norm(JSON.parse(JSON.stringify(base)));
+    tmpReceipts = JSON.parse(JSON.stringify(cur.receipts || []));
+    OR = cur.rev || 0;
+    feeTouched = !!id && cur.fee != fee(cur.subjects.length);
+
+    const dis = !editable ? "disabled" : "";
+    const v = (k, l, t = "text") => `<label>${l}<input id="f_${k}" type="${t}" value="${esc(cur[k])}" ${dis}></label>`;
+
+    $("#df").innerHTML = `
+      <h3 style="margin-top:0;font-size:16px">${id ? (editable ? "Edit" : "View") : "New"} admission · ${esc(cur.form)}${id && cur.at ? ` <span class="sub" style="font-weight:400">· last edited by ${esc(who(cur.by))}, ${new Date(cur.at).toLocaleString()}</span>` : ""}</h3>
+      <div class="g">
+        ${v("name", "Full name")}
+        ${v("email", "Email", "email")}
+        ${v("crn", "CRN")}
+        ${v("contact", "Contact")}
+        ${v("pwd", "Portal password (auto: first 3 CRN digits @ initials)")}
+        ${v("institute", "Institute")}
+        <label>Testing system
+          <select id="f_sys" ${dis}>
+            <option value="REG" ${cur.sys == "REG" ? "selected" : ""}>Regular Testing System</option>
+            <option value="AI" ${cur.sys == "AI" ? "selected" : ""}>AI Testing System</option>
+            <option value="NP" ${cur.sys == "NP" ? "selected" : ""}>Nearpeer Testing System</option>
+          </select>
+        </label>
+      </div>
+
+      <h3>Subjects</h3>
+      <div class="sg">${Array.from({ length: NN() }, (_, i) => `<label><input type="checkbox" class="sb" value="${i + 1}" ${cur.subjects.includes(i + 1) ? "checked" : ""} ${dis} onchange="recalc()">${ST}-0${i + 1}</label>`).join("")}</div>
+
+      <div class="g">
+        ${v("fee", "Fee (auto from subjects)", "number")}
+        ${v("received", "Amount received", "number")}
+        <label>Balance<input id="f_bal" disabled></label>
+        ${v("method", "Received via")}
+        ${v("particulars", "Particulars / RCT no.")}
+        ${v("date", "Date of transaction", "date")}
+        ${v("tid", "Receipt TID(s)")}
+        <label>Reconciliation<select id="f_recon" ${dis}><option value="0">Pending</option><option value="1" ${cur.recon ? "selected" : ""}>Reconciled</option></select></label>
+        <label>WhatsApp message<select id="f_wa" ${dis}><option value="0">Not sent</option><option value="1" ${cur.wa ? "selected" : ""}>Sent</option></select></label>
+      </div>
+
+      <label style="margin-top:10px">Remarks<textarea id="f_remarks" rows="2" ${dis}>${esc(cur.remarks)}</textarea></label>
+
+      <h3>Workflow</h3>
+      <div class="sg">${WF.map(w => `<label><input type="checkbox" id="w_${w[0]}" ${cur.wf[w[0]] ? "checked" : ""} ${dis}>${w[1]}</label>`).join("")}</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <h3 style="margin:0">Student Fee Receipts (<span id="rc_cnt">0</span> uploaded)</h3>
+        ${editable ? `<button type="button" class="d" id="btn_clear_rc" onclick="clearAllReceipts()" style="display:none;padding:4px 8px;font-size:12px">Clear all</button>` : ""}
+      </div>
+      <div class="rc" style="margin-top:6px">
+        ${editable ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input type="file" id="rc_input" multiple accept="image/*,.png,.jpg,.jpeg,.pdf,application/pdf" onchange="upR(this)">
+          <span class="sub">You can select multiple images or PDFs at once, or add more one by one.</span>
+        </div>` : ""}
+        <div id="rv" class="rc-grid"></div>
+      </div>
+
+      <div class="ft">
+        ${id && editable ? `<button class="d" onclick="del()">Delete</button>` : ""}
+        <button onclick="$('#dlg').close()">Close</button>
+        ${editable ? `<button class="p" onclick="saveF()">Save</button>` : ""}
+      </div>`;
+
+    $("#f_fee").oninput = () => { feeTouched = true; recalc(1); };
+    $("#f_received").oninput = () => recalc(1);
+    $("#f_crn").onblur = $("#f_name").onblur = () => {
+      if (!$("#f_pwd").value || !id) $("#f_pwd").value = pwd($("#f_name").value, $("#f_crn").value);
+    };
+    showR();
+    recalc(1);
+    $("#dlg").showModal();
+  }
+
+  function sel() { return [...document.querySelectorAll(".sb:checked")].map(x => +x.value); }
+  function recalc(k) {
+    if (!k) {
+      $("#f_fee").value = fee(sel().length);
+      feeTouched = false;
+    }
+    $("#f_bal").value = rs(($("#f_fee").value || 0) - ($("#f_received").value || 0));
+  }
+
+  function showR() {
+    const editable = edOK();
+    $("#rc_cnt").textContent = tmpReceipts.length;
+    const clrBtn = $("#btn_clear_rc");
+    if (clrBtn) clrBtn.style.display = tmpReceipts.length > 1 ? "inline-block" : "none";
+
+    if (!tmpReceipts.length) {
+      $("#rv").innerHTML = `<div class="sub" style="grid-column:1/-1;padding:6px 0">No fee receipts uploaded yet.</div>`;
+      return;
+    }
+
+    $("#rv").innerHTML = tmpReceipts.map((r, idx) => {
+      const isP = isPdfItem(r);
+      const lbl = r.label || `Receipt ${idx + 1}`;
+      return `<div class="rc-item">
+        ${isP
+          ? `<div class="rc-pdf">
+              <div style="font-size:28px">📄</div>
+              <div style="font-size:12px;font-weight:700;color:#3730a3;margin:4px 0">PDF Receipt #${idx + 1}</div>
+              <a href="${r.url}" download="${esc(cur.form)}-receipt-${idx + 1}.pdf" target="_blank" style="font-size:12px;color:#4f46e5;font-weight:600">Open / Download PDF</a>
+            </div>`
+          : `<a href="${r.url}" target="_blank" title="Click to open full image"><img src="${r.url}" alt="${esc(lbl)}"></a>`
+        }
+        <div class="rc-meta">
+          <input type="text" value="${esc(lbl)}" placeholder="Note / Installment #" ${!editable ? "disabled" : ""} onchange="updateReceiptLabel(${idx}, this.value)">
+          ${editable ? `<button type="button" class="d" style="padding:4px 7px" title="Remove receipt" onclick="removeReceipt(${idx})">✕</button>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function updateReceiptLabel(idx, val) {
+    if (tmpReceipts[idx]) tmpReceipts[idx].label = val.trim() || `Receipt ${idx + 1}`;
+  }
+
+  function removeReceipt(idx) {
+    tmpReceipts.splice(idx, 1);
+    showR();
+  }
+
+  async function clearAllReceipts() {
+    if (await uiConfirm("Remove all attached fee receipts for this student?")) {
+      tmpReceipts = [];
+      showR();
+    }
+  }
+
+  async function upR(inputEl) {
+    const files = Array.from(inputEl.files || []);
+    if (!files.length) return;
+
+    let A = null;
+    try {
+      if (typeof claude !== "undefined") A = await claude.use("assets").catch(() => null);
+    } catch (e) {}
+
+    for (const f of files) {
+      const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      const isImg = f.type.startsWith("image/");
+
+      if (!isPdf && !isImg) {
+        await uiAlert(`Skipped "${f.name}": Please upload PNG, JPG, or PDF files only.`);
+        continue;
+      }
+
+      if (isPdf) {
+        if (f.size > 5e6) {
+          await uiAlert(`Skipped "${f.name}": PDF is too large (max 5 MB).`);
+          continue;
+        }
+        if (A) {
+          try {
+            const r = await A.upload(f);
+            tmpReceipts.push({ id: "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), url: r.url, type: "pdf", label: f.name.replace(/\.pdf$/i, "") || `Receipt ${tmpReceipts.length + 1}`, at: Date.now() });
+          } catch (e) {
+            await uiAlert("PDF upload failed: " + (e.message || e.code));
+          }
+        } else {
+          const dataUrl = await new Promise(res => {
+            const fr = new FileReader();
+            fr.onload = () => res(fr.result);
+            fr.readAsDataURL(f);
+          });
+          tmpReceipts.push({ id: "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), url: dataUrl, type: "pdf", label: f.name.replace(/\.pdf$/i, "") || `Receipt ${tmpReceipts.length + 1}`, at: Date.now() });
+        }
+      } else if (isImg) {
+        const processed = await new Promise(res => {
+          const fr = new FileReader();
+          fr.onload = () => {
+            const im = new Image();
+            im.onload = () => {
+              const m = 1200, k = Math.min(1, m / Math.max(im.width, im.height));
+              const c = document.createElement("canvas");
+              c.width = im.width * k;
+              c.height = im.height * k;
+              const ctx = c.getContext("2d");
+              ctx.fillStyle = "#fff";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(im, 0, 0, c.width, c.height);
+              if (A) {
+                c.toBlob(blob => res({ blob, dataUrl: c.toDataURL("image/jpeg", 0.72) }), "image/jpeg", 0.75);
+              } else {
+                res({ blob: null, dataUrl: c.toDataURL("image/jpeg", 0.72) });
+              }
+            };
+            im.src = fr.result;
+          };
+          fr.readAsDataURL(f);
+        });
+
+        let finalUrl = processed.dataUrl;
+        if (A && processed.blob) {
+          try {
+            const r = await A.upload(processed.blob);
+            finalUrl = r.url;
+          } catch (e) {}
+        }
+        tmpReceipts.push({
+          id: "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          url: finalUrl,
+          type: "img",
+          label: f.name.replace(/\.[^.]+$/, "") || `Receipt ${tmpReceipts.length + 1}`,
+          at: Date.now()
+        });
+      }
+    }
+
+    inputEl.value = "";
+    showR();
+    toast(`${files.length} receipt(s) attached`);
+  }
+
+  async function saveF() {
+    const g = k => $("#f_" + k).value.trim();
+    if (!g("name")) { await uiAlert("Student full name is required."); return; }
+    if (!canW()) return;
+
+    const live = cur.id && D.find(x => x.id == cur.id);
+    if (cur.id && !live) {
+      await uiAlert("This record was deleted by another admin.");
+      $("#dlg").close();
+      return;
+    }
+    if (live && (live.rev || 0) != OR) {
+      if (!(await uiConfirm(`⚠ ${who(live.by)} changed this record while you were editing it. Overwrite their changes anyway?`))) return;
+    }
+
+    const s = Object.assign(cur, {
+      name: g("name"),
+      email: g("email"),
+      crn: g("crn"),
+      contact: g("contact"),
+      pwd: g("pwd") || pwd(g("name"), g("crn")),
+      institute: g("institute"),
+      sys: $("#f_sys").value,
+      subjects: sel(),
+      fee: +g("fee") || 0,
+      received: +g("received") || 0,
+      method: g("method"),
+      particulars: g("particulars"),
+      date: g("date"),
+      tid: g("tid"),
+      remarks: g("remarks"),
+      recon: $("#f_recon").value == "1",
+      wa: $("#f_wa").value == "1",
+      receipts: tmpReceipts
+    });
+    WF.forEach(w => s.wf[w[0]] = $("#w_" + w[0]).checked);
+
+    const isNew = !s.id;
+    if (isNew) {
+      s.id = Date.now() + "" + Math.floor(Math.random() * 999);
+      if (D.some(x => x.stage == s.stage && x.form == s.form)) s.form = nextForm();
+    }
+    await put(s, isNew ? "added admission" : "edited admission");
+    $("#dlg").close();
+    toast(isNew ? "Admission added" : "Changes saved");
+  }
+
+  async function del() {
+    if (!canW()) return;
+    if (await uiConfirm("Delete this student record? This removes it permanently.")) {
+      const s = cur;
+      D = D.filter(x => x.id !== s.id);
+      saveLocalD();
+      render();
+
+      const adm = getActiveAdmin();
+      const actEntry = { t: Date.now(), u: adm ? adm.name : (UID || "Owner"), a: "deleted admission", f: s.form, n: s.name };
+      logLocalAct(actEntry);
+
+      if (DBc) {
+        try {
+          await DBc.collection("students").doc(s.id).delete();
+          DBc.collection("activity").add(actEntry).catch(() => {});
+        } catch (e) {}
+      } else if (FBdb && UID) {
+        try {
+          const { doc, deleteDoc, addDoc, collection } = window.__FB;
+          await deleteDoc(doc(FBdb, "artifacts", FBappId, "public", "data", "students", s.id));
+          addDoc(collection(FBdb, "artifacts", FBappId, "public", "data", "activity"), actEntry).catch(() => {});
+        } catch (e) {}
+      }
+      $("#dlg").close();
+      toast("Record deleted");
+    }
+  }
+
+  function openS() {
+    const c = sg();
+    const editable = edOK();
+    $("#s_st").textContent = ST;
+    $("#s_role_badge").textContent = editable ? "🟢 Admin edit access unlocked" : "👁 View-only access";
+    $("#s_sess").value = c.sess;
+    $("#s_pre").value = c.pre;
+    $("#s_ins").value = c.ins;
+    $("#s_n").value = c.n;
+    [1, 2, 3].forEach(i => $("#s_f" + i).value = c.f[i]);
+
+    ["#s_sess", "#s_pre", "#s_ins", "#s_n", "#s_f1", "#s_f2", "#s_f3", "#btn_save_s"].forEach(sel => {
+      $(sel).disabled = !editable;
+    });
+
+    resetAdForm();
+    $("#ds").showModal();
+  }
+
+  async function saveS() {
+    if (!canW()) return;
+    const c = sg();
+    c.sess = $("#s_sess").value;
+    c.pre = $("#s_pre").value;
+    c.ins = $("#s_ins").value;
+    c.n = Math.max(1, Math.min(12, +$("#s_n").value || 8));
+    [1, 2, 3].forEach(i => c.f[i] = +$("#s_f" + i).value || 0);
+    await persistSettings();
+    render();
+    toast("Stage settings saved");
+  }
+
+  async function dl(n, t, m) {
+    try {
+      if (typeof claude !== "undefined") {
+        const d = await claude.use("downloads");
+        if (d) { await d.save({ filename: n, data: new Blob([t], { type: m }) }); return; }
+      }
+    } catch (e) {}
+    const blob = new Blob([t], { type: m });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = n;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportCSV() {
+    const h = ["Form#", "System", "Name", "Email", "CRN", "Contact", "Password", ...Array.from({ length: NN() }, (_, i) => ST + "-0" + (i + 1)), "Institute", "Fee", "Received", "Balance", "Status", "Received Via", "Particulars", "Date", "Reconciliation", "WhatsApp", "TID", "Receipts Count", "Remarks", ...WF.map(w => w[1])];
+    const e = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const r = DV().map(s => [s.form, SYS[s.sys], s.name, s.email, s.crn, s.contact, s.pwd, ...Array.from({ length: NN() }, (_, i) => s.subjects.includes(i + 1) ? "ok" : ""), s.institute, s.fee, s.received, bal(s), status(s), s.method, s.particulars, s.date, s.recon ? "yes" : "", s.wa ? "yes" : "", s.tid, (s.receipts || []).length, s.remarks, ...WF.map(w => s.wf[w[0]] ? "yes" : "")]);
+    dl(ST.toLowerCase() + (SY ? "-" + SY.toLowerCase() : "") + "-enrollments.csv", [h, ...r].map(x => x.map(e).join(",")).join("\n"), "text/csv");
+  }
+
+  async function backup() {
+    const L = await Promise.all(D.map(async s => {
+      const ns = norm({ ...s });
+      const inlineReceipts = await Promise.all((ns.receipts || []).map(async r => {
+        if (!r.url || r.url.startsWith("data:")) return r;
+        try {
+          const b = await (await fetch(r.url)).blob();
+          const dataUrl = await new Promise(res => {
+            const x = new FileReader();
+            x.onload = () => res(x.result);
+            x.readAsDataURL(b);
+          });
+          return { ...r, url: dataUrl };
+        } catch (e) { return r; }
+      }));
+      return { ...ns, receipts: inlineReceipts };
+    }));
+    dl("caf-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ S, D: L, ADMINS }), "application/json");
+    toast("Backup downloaded");
+  }
+
+  function restore(i) {
+    const f = i.files[0];
+    i.value = "";
+    if (!f || !canW()) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      let o, L;
+      try {
+        o = JSON.parse(r.result);
+        L = (o.D || []).map(s => norm({ ...s }));
+      } catch (e) {
+        await uiAlert("Invalid backup file.");
+        return;
+      }
+      if (!(await uiConfirm(`Import ${L.length} records? Records with the same ID are overwritten; all others are kept.`))) return;
+
+      let A = null;
+      try { if (typeof claude !== "undefined") A = await claude.use("assets").catch(() => null); } catch (e) {}
+
+      let n = 0;
+      for (const s of L) {
+        for (const rc of (s.receipts || [])) {
+          if (rc.url && rc.url.startsWith("data:") && A) {
+            try {
+              const b = d2b(rc.url);
+              rc.type = b.type == "application/pdf" ? "pdf" : "img";
+              rc.url = (await A.upload(b)).url;
+            } catch (e) {}
+          }
+        }
+        if (!s.id) s.id = Date.now() + "" + Math.floor(Math.random() * 9999);
+        await put(s, null);
+        $("#sess").textContent = "Importing " + (++n) + " / " + L.length + "…";
+      }
+      if (o.S) {
+        const st = o.S.st || { CAF: Object.assign(dflt("CAF"), o.S), CFAP: dflt("CFAP") };
+        S = { st };
+        await persistSettings();
+      }
+      if (Array.isArray(o.ADMINS) && o.ADMINS.length) {
+        ADMINS = o.ADMINS.slice(0, MAX_ADMINS);
+        await persistAdmins("restored admin list from backup");
+      }
+      render();
+      toast(`Imported ${L.length} records`);
+    };
+    r.readAsText(f);
+  }
+
+  $("#da").onclose = () => { unA && unA(); unA = null; };
+  window.__bootApp = init;
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init);
+  }
+</script>
+</body>
+</html>
